@@ -6,6 +6,9 @@ https://github.com/stevekirtley/HomeAssistant-EDFEnergy
 ## Upgrade existing beta
 Replace the four JavaScript files in your existing /config/www/edf/ folder. Change each existing resource query string to ?v=2 (do not add duplicate resources), then refresh Home Assistant. Existing card configurations and demo entities remain valid.
 
+## Marketplace-ready single-file build (private beta)
+The root file `edf-energy-dashboard-cards.js` bundles all four cards. For a manual single-file install, copy it to `/config/www/edf/` and add `/local/edf/edf-energy-dashboard-cards.js?v=0.3.0` as a JavaScript module. Use either the bundle or the four separate modules below, not both. Existing YAML card types are unchanged. The repository is not public or submitted to the Marketplace.
+
 ## Install for testing
 1. Install and configure EDF Energy (UK) in Home Assistant. These cards are not themselves an integration or a HACS release.
 2. Copy the four JS files into /config/www/edf/.
