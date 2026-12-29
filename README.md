@@ -64,3 +64,10 @@ Shows the merged free electricity session feed, Sunday Saver enrolment, current 
 - Share screenshots with account/meter IDs, personal details, balances and credentials redacted as desired. Never send EDF passwords/tokens.
 
 This is a private beta. JavaScript syntax and mocked entity tests have passed, but no live EDF Home Assistant account has been tested. Not affiliated with EDF, Kraken or the integration developer. No HACS submission or public release yet.
+
+
+## Support development
+
+If you find these cards useful and would like to support future development, you are welcome to buy me a coffee. Contributions are entirely optional and the cards will always remain free.
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/peterbuch4)
