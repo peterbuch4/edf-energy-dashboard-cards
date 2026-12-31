@@ -1,23 +1,23 @@
-# EDF Energy Cards — private beta 0.3.0
+# EDF Energy Dashboard Cards — v0.3.0 beta
 
-Four unofficial, read-only Home Assistant dashboard cards by PeterBuch4. Designed for Steve Kirtley's EDF Energy (UK) integration:
-https://github.com/stevekirtley/HomeAssistant-EDFEnergy
+Four unofficial, read-only Home Assistant dashboard cards by PeterBuch4: Tariff & EV, Account, Savings and Rewards. They display entities from Steve Kirtley's [EDF Energy (UK) integration](https://github.com/stevekirtley/HomeAssistant-EDFEnergy), not a separate supplier API.
 
-## Upgrade existing beta
-Replace the four JavaScript files in your existing /config/www/edf/ folder. Change each existing resource query string to ?v=2 (do not add duplicate resources), then refresh Home Assistant. Existing card configurations and demo entities remain valid.
+**Beta:** JavaScript syntax and mocked entity tests have passed; live EDF customer accounts have not yet been verified. Please check your figures against EDF and report any mismatches. Not affiliated with EDF, Kraken or the integration developer.
 
-## Marketplace-ready single-file build (private beta)
-The root file `edf-energy-dashboard-cards.js` bundles all four cards. For a manual single-file install, copy it to `/config/www/edf/` and add `/local/edf/edf-energy-dashboard-cards.js?v=0.3.0` as a JavaScript module. Use either the bundle or the four separate modules below, not both. Existing YAML card types are unchanged. The repository is not public or submitted to the Marketplace.
+## Installation
 
-## Install for testing
-1. Install and configure EDF Energy (UK) in Home Assistant. These cards are not themselves an integration or a HACS release.
-2. Copy the four JS files into /config/www/edf/.
-3. In Settings > Dashboards > Resources (advanced mode may be needed), add each as a JavaScript module:
-   - /local/edf/edf-tariff-ev-card.js?v=2
-   - /local/edf/edf-energy-account-card.js?v=2
-   - /local/edf/edf-energy-savings-card.js?v=2
-   - /local/edf/edf-rewards-card.js?v=2
-4. Reload the HA page/app. Add the cards through the dashboard editor, or use the YAML snippets below. If auto detection finds multiple meters/accounts, select the desired entity in each card's visual editor.
+First install and configure the EDF Energy (UK) integration in Home Assistant. These are dashboard cards, not an integration.
+
+### HACS / Marketplace custom repository
+Once this repository is public, open HACS, choose Custom repositories from the three-dot menu, enter https://github.com/peterbuch4/edf-energy-dashboard-cards and choose Dashboard (or Lovelace, depending on your version). Download the card, refresh Home Assistant, and add the individual cards using the dashboard editor. This is a custom repository installation; default Marketplace listing is not guaranteed.
+
+### Manual installation (recommended single file)
+1. Copy `edf-energy-dashboard-cards.js` to `/config/www/edf/`.
+2. In Settings > Dashboards > Resources (advanced mode may be needed), add `/local/edf/edf-energy-dashboard-cards.js?v=0.3.0` as a JavaScript module.
+3. Reload the HA page/app and add the cards through the dashboard editor or use the YAML below.
+4. If auto detection finds multiple meters/accounts, select the desired entity in each card's visual editor.
+
+Existing beta users can either replace the four individual JS files in their existing /config/www/edf/ folder and change each existing resource query string to ?v=2, or switch to the single-file bundle above. Remove the old resources before adding the bundle. **Do not load both installation methods.** Existing YAML card types remain unchanged.
 
 ## Tariff & EV
 ```yaml
@@ -52,7 +52,7 @@ title: EDF Rewards
 ```
 Shows the merged free electricity session feed, Sunday Saver enrolment, current and upcoming windows, countdowns and special event booking status where available. Historical free-window time is calculated from documented session history with overlapping times merged; it does not measure actual kWh or savings. The card does not enrol or book sessions. Confirm eligibility and offers in EDF's own account.
 
-## Test checklist
+## Beta feedback and troubleshooting
 - EDF GoElectric or single-rate tariff (and smart charging, if used).
 - Confirm prices and the timeline match EDF, including overnight and next-day rates.
 - Confirm balance sign, statement period, and variable/fixed payment display.
@@ -61,10 +61,7 @@ Shows the merged free electricity session feed, Sunday Saver enrolment, current 
 - Verify rewards windows against EDF, including multiple or overlapping sessions, enrolment and booking status.
 - Try changed rates, missing data, multiple meters, and a device restart.
 - Test dashboard scroll, resize and refresh on desktop and iPhone/Android.
-- Share screenshots with account/meter IDs, personal details, balances and credentials redacted as desired. Never send EDF passwords/tokens.
-
-This is a private beta. JavaScript syntax and mocked entity tests have passed, but no live EDF Home Assistant account has been tested. Not affiliated with EDF, Kraken or the integration developer. No HACS submission or public release yet.
-
+- Report issues with your Home Assistant version, card version, tariff type, and redacted screenshots or entity details. Never share passwords, tokens, account or meter IDs, or personal details.
 
 ## Support development
 
