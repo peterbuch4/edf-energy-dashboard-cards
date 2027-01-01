@@ -1,4 +1,4 @@
-/* EDF Rewards Card | v0.2.0 | PeterBuch4 | unofficial */
+/* EDF Rewards Card | v0.3.2 | PeterBuch4 | unofficial */
 (()=>{
 const TAG='edf-rewards-card',TITLE='EDF Rewards',ICON='ϟ',DESC='Sunday Saver, Power Perks, booked free energy events and free electricity countdown.';
 const FIELDS=[['sessions_entity','Free electricity session events','event'],['next_session_entity','Next free electricity session start','sensor'],['sunday_saver_entity','Sunday Saver start','sensor'],['free_energy_event_entity','Free energy event (optional)','sensor']];
@@ -45,7 +45,7 @@ function build(h,c){
  const hasHistory=mergedHistory||usable(sun)&&Array.isArray(b.sunday_saver_windows);
  if(hasHistory){const rows=combine(mergedHistory?clean(ev.attributes.free_electricity_windows):clean(b.sunday_saver_windows,'sunday_saver')).filter(r=>r.end<=now&&r.start>=now-60*86400000);out+='<div class="metrics">'+metric(mergedHistory?'FREE HOURS · 60 DAYS':'SUNDAY SAVER · 60 DAYS',totalHours(rows).toFixed(1)+'h','Recorded past windows')+metric('RECORDED SESSIONS',String(rows.length),'Not actual energy used')+'</div>';}
  if(!liveFeed)out+=notice('Full session feed unavailable; only individual verified windows are shown.');
- return out+'<a class="rewards-link" href="https://www.edfenergy.com/myaccount/login2" target="_blank" rel="noopener noreferrer">View EDF Rewards <span aria-hidden="true">↗</span></a>'+notice('Check eligibility and booking terms in EDF MyAccount.');
+ return out+'<a class="rewards-link" href="https://www.edfenergy.com/flextras-rewards" target="_blank" rel="noopener noreferrer">Explore EDF Flextras rewards <span aria-hidden="true">↗</span></a>'+notice('Open Flextras in the EDF app to see your personal rewards.');
 }
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>v===null||v===undefined||String(v).trim()===''||!Number.isFinite(Number(v))?null:Number(v);
@@ -66,7 +66,7 @@ class Base extends HTMLElement{
  connectedCallback(){this.render();if(!this.timer)this.timer=setInterval(()=>this.render(),30000);}
  disconnectedCallback(){clearInterval(this.timer);this.timer=null;}
  getCardSize(){return 6;}
- getGridOptions(){return {columns:12,rows:5,min_columns:6,min_rows:4};}
+
  render(){if(!this.h||!this.cfg)return;const m=css+'<ha-card><header><span class="badge">'+ICON+'</span>'+esc(this.cfg.title||TITLE)+'</header>'+build(this.h,this.cfg)+'</ha-card>';if(m!==this.last){this.last=m;this.shadowRoot.innerHTML=m;}}
  static getStubConfig(){return {title:TITLE};}
  static getConfigElement(){return document.createElement(TAG+'-editor');}
@@ -87,3 +87,5 @@ window.customCards=window.customCards||[];
 if(!window.customCards.some(c=>c.type===TAG))window.customCards.push({type:TAG,name:TITLE,description:DESC,preview:false});
 
 })();
+
+

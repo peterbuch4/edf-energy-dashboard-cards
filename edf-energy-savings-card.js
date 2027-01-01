@@ -1,4 +1,4 @@
-/* EDF Savings Card | v0.2.0 | PeterBuch4 | unofficial */
+/* EDF Savings Card | v0.3.2 | PeterBuch4 | unofficial */
 (()=>{
 const TAG='edf-energy-savings-card',TITLE='EDF Energy Savings',ICON='↘',DESC='Compare the latest available electricity day with a flat-rate baseline or EDF tariff comparison.';
 const FIELDS=[['actual_cost_entity','Actual daily cost entity','sensor'],['consumption_entity','Daily electricity consumption entity','sensor'],['comparison_entity','EDF comparison cost entity (optional)','sensor'],['baseline_name','Alternative tariff name','text'],['baseline_rate_p','Flat comparison rate (p/kWh)','number'],['baseline_standing_p','Comparison standing charge (p/day)','number'],['monthly_savings_entity','Verified month-to-date savings entity (optional, £)','sensor'],['annual_savings_entity','Verified year-to-date savings entity (optional, £)','sensor']];
@@ -27,6 +27,12 @@ function build(h,c){
  }
  const saving=a===null||other===null?null:other-a, pct=saving!==null&&other>0?saving/other*100:null;
  let out='<div class="hero"><div><div class="label">LATEST REPORTED DAY SAVINGS</div><div class="big '+(saving===null?'':saving>=0?'positive':'negative')+'">'+money(saving)+'</div></div><span class="pill '+(saving===null||saving===0?'':saving>0?'positive':'negative')+'">'+(saving===null?'Not calculated':saving<0?'Costs more':pct===null?'Savings':pct.toFixed(1)+'% less')+'</span></div>';
+ if(ab){
+   const calendar=new Intl.DateTimeFormat('en-GB',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric'});
+   const day=t=>{const [d,m,y]=calendar.format(t).split('/').map(Number);return Date.UTC(y,m-1,d);};
+   const age=(day(Date.now())-day(ab[1]-1))/86400000;
+   if(age>=3)out='<div role="status" style="padding:10px;margin-bottom:10px;border-radius:8px;color:#fff;background:'+(age>=7?'#96232b':'#805000')+'"><strong>⚠ '+(age>=7?'Outdated':'Delayed')+' data</strong> · Latest consumption was '+age+' days ago.</div>'+out;
+ }
  out+=notice(ab?'Consumption date: '+fmt(ab[0],tz)+(fmt(ab[1]-1,tz)!==fmt(ab[0],tz)?' – '+fmt(ab[1]-1,tz):''):'Consumption date unavailable');
  out+='<div class="metrics">'+metric('ACTUAL EDF COST',money(a),'Standing charge included')+metric(name,money(other),c.comparison_entity?'Comparison sensor':'Flat-rate estimate')+'</div>';
  if(a!==null&&other!==null){const max=Math.max(a,other,0.01);const bar=(n,label,cls)=>'<div class="barrow"><div class="barlabel"><span>'+esc(label)+'</span><b>'+money(n)+'</b></div><div class="track"><div class="fill '+cls+'" style="width:'+Math.max(0,Math.min(100,n/max*100))+'%"></div></div></div>';out+='<div class="section"><h3>Cost comparison</h3>'+bar(a,'Actual EDF cost','')+bar(other,name,'alt')+'</div>';}
@@ -52,7 +58,7 @@ class Base extends HTMLElement{
  setConfig(c){this.cfg={...c};this.render();}
  set hass(h){this.h=h;this.render();}
  getCardSize(){return 5;}
- getGridOptions(){return {columns:12,rows:5,min_columns:6,min_rows:4};}
+
  render(){if(!this.h||!this.cfg)return;const m=css+'<ha-card><header><span class="badge">'+ICON+'</span>'+esc(this.cfg.title||TITLE)+'</header>'+build(this.h,this.cfg)+'</ha-card>';if(m!==this.last){this.last=m;this.shadowRoot.innerHTML=m;}}
  static getStubConfig(){return {title:TITLE};}
  static getConfigElement(){return document.createElement(TAG+'-editor');}

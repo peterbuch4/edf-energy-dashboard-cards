@@ -1,4 +1,4 @@
-/* EDF Energy Dashboard Cards | private beta 0.3.0 | PeterBuch4 */
+/* EDF Energy Dashboard Cards | v0.3.2 | PeterBuch4 */
 /* EDF Tariff & EV Card | v0.2.0 | PeterBuch4 | unofficial */
 (() => {
   const TAG = 'edf-tariff-ev-card';
@@ -162,7 +162,7 @@ if(!window.customCards.some(c=>c.type===TAG))window.customCards.push({type:TAG,n
 })();
 
 ;
-/* EDF Savings Card | v0.2.0 | PeterBuch4 | unofficial */
+/* EDF Savings Card | v0.3.2 | PeterBuch4 | unofficial */
 (()=>{
 const TAG='edf-energy-savings-card',TITLE='EDF Energy Savings',ICON='↘',DESC='Compare the latest available electricity day with a flat-rate baseline or EDF tariff comparison.';
 const FIELDS=[['actual_cost_entity','Actual daily cost entity','sensor'],['consumption_entity','Daily electricity consumption entity','sensor'],['comparison_entity','EDF comparison cost entity (optional)','sensor'],['baseline_name','Alternative tariff name','text'],['baseline_rate_p','Flat comparison rate (p/kWh)','number'],['baseline_standing_p','Comparison standing charge (p/day)','number'],['monthly_savings_entity','Verified month-to-date savings entity (optional, £)','sensor'],['annual_savings_entity','Verified year-to-date savings entity (optional, £)','sensor']];
@@ -191,6 +191,12 @@ function build(h,c){
  }
  const saving=a===null||other===null?null:other-a, pct=saving!==null&&other>0?saving/other*100:null;
  let out='<div class="hero"><div><div class="label">LATEST REPORTED DAY SAVINGS</div><div class="big '+(saving===null?'':saving>=0?'positive':'negative')+'">'+money(saving)+'</div></div><span class="pill '+(saving===null||saving===0?'':saving>0?'positive':'negative')+'">'+(saving===null?'Not calculated':saving<0?'Costs more':pct===null?'Savings':pct.toFixed(1)+'% less')+'</span></div>';
+ if(ab){
+   const calendar=new Intl.DateTimeFormat('en-GB',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric'});
+   const day=t=>{const [d,m,y]=calendar.format(t).split('/').map(Number);return Date.UTC(y,m-1,d);};
+   const age=(day(Date.now())-day(ab[1]-1))/86400000;
+   if(age>=3)out='<div role="status" style="padding:10px;margin-bottom:10px;border-radius:8px;color:#fff;background:'+(age>=7?'#96232b':'#805000')+'"><strong>⚠ '+(age>=7?'Outdated':'Delayed')+' data</strong> · Latest consumption was '+age+' days ago.</div>'+out;
+ }
  out+=notice(ab?'Consumption date: '+fmt(ab[0],tz)+(fmt(ab[1]-1,tz)!==fmt(ab[0],tz)?' – '+fmt(ab[1]-1,tz):''):'Consumption date unavailable');
  out+='<div class="metrics">'+metric('ACTUAL EDF COST',money(a),'Standing charge included')+metric(name,money(other),c.comparison_entity?'Comparison sensor':'Flat-rate estimate')+'</div>';
  if(a!==null&&other!==null){const max=Math.max(a,other,0.01);const bar=(n,label,cls)=>'<div class="barrow"><div class="barlabel"><span>'+esc(label)+'</span><b>'+money(n)+'</b></div><div class="track"><div class="fill '+cls+'" style="width:'+Math.max(0,Math.min(100,n/max*100))+'%"></div></div></div>';out+='<div class="section"><h3>Cost comparison</h3>'+bar(a,'Actual EDF cost','')+bar(other,name,'alt')+'</div>';}
@@ -216,7 +222,7 @@ class Base extends HTMLElement{
  setConfig(c){this.cfg={...c};this.render();}
  set hass(h){this.h=h;this.render();}
  getCardSize(){return 5;}
- getGridOptions(){return {columns:12,rows:5,min_columns:6,min_rows:4};}
+
  render(){if(!this.h||!this.cfg)return;const m=css+'<ha-card><header><span class="badge">'+ICON+'</span>'+esc(this.cfg.title||TITLE)+'</header>'+build(this.h,this.cfg)+'</ha-card>';if(m!==this.last){this.last=m;this.shadowRoot.innerHTML=m;}}
  static getStubConfig(){return {title:TITLE};}
  static getConfigElement(){return document.createElement(TAG+'-editor');}
@@ -239,7 +245,7 @@ if(!window.customCards.some(c=>c.type===TAG))window.customCards.push({type:TAG,n
 })();
 
 ;
-/* EDF Rewards Card | v0.2.0 | PeterBuch4 | unofficial */
+/* EDF Rewards Card | v0.3.2 | PeterBuch4 | unofficial */
 (()=>{
 const TAG='edf-rewards-card',TITLE='EDF Rewards',ICON='ϟ',DESC='Sunday Saver, Power Perks, booked free energy events and free electricity countdown.';
 const FIELDS=[['sessions_entity','Free electricity session events','event'],['next_session_entity','Next free electricity session start','sensor'],['sunday_saver_entity','Sunday Saver start','sensor'],['free_energy_event_entity','Free energy event (optional)','sensor']];
@@ -286,7 +292,7 @@ function build(h,c){
  const hasHistory=mergedHistory||usable(sun)&&Array.isArray(b.sunday_saver_windows);
  if(hasHistory){const rows=combine(mergedHistory?clean(ev.attributes.free_electricity_windows):clean(b.sunday_saver_windows,'sunday_saver')).filter(r=>r.end<=now&&r.start>=now-60*86400000);out+='<div class="metrics">'+metric(mergedHistory?'FREE HOURS · 60 DAYS':'SUNDAY SAVER · 60 DAYS',totalHours(rows).toFixed(1)+'h','Recorded past windows')+metric('RECORDED SESSIONS',String(rows.length),'Not actual energy used')+'</div>';}
  if(!liveFeed)out+=notice('Full session feed unavailable; only individual verified windows are shown.');
- return out+'<a class="rewards-link" href="https://www.edfenergy.com/myaccount/login2" target="_blank" rel="noopener noreferrer">View EDF Rewards <span aria-hidden="true">↗</span></a>'+notice('Check eligibility and booking terms in EDF MyAccount.');
+ return out+'<a class="rewards-link" href="https://www.edfenergy.com/flextras-rewards" target="_blank" rel="noopener noreferrer">Explore EDF Flextras rewards <span aria-hidden="true">↗</span></a>'+notice('Open Flextras in the EDF app to see your personal rewards.');
 }
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>v===null||v===undefined||String(v).trim()===''||!Number.isFinite(Number(v))?null:Number(v);
@@ -307,7 +313,7 @@ class Base extends HTMLElement{
  connectedCallback(){this.render();if(!this.timer)this.timer=setInterval(()=>this.render(),30000);}
  disconnectedCallback(){clearInterval(this.timer);this.timer=null;}
  getCardSize(){return 6;}
- getGridOptions(){return {columns:12,rows:5,min_columns:6,min_rows:4};}
+
  render(){if(!this.h||!this.cfg)return;const m=css+'<ha-card><header><span class="badge">'+ICON+'</span>'+esc(this.cfg.title||TITLE)+'</header>'+build(this.h,this.cfg)+'</ha-card>';if(m!==this.last){this.last=m;this.shadowRoot.innerHTML=m;}}
  static getStubConfig(){return {title:TITLE};}
  static getConfigElement(){return document.createElement(TAG+'-editor');}

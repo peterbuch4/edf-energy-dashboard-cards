@@ -1,4 +1,4 @@
-# EDF Energy Dashboard Cards — v0.3.0 beta
+# EDF Energy Dashboard Cards — v0.3.2 beta
 
 Four unofficial, read-only Home Assistant dashboard cards by PeterBuch4: Tariff & EV, Account, Savings and Rewards. They display entities from Steve Kirtley's [EDF Energy (UK) integration](https://github.com/stevekirtley/HomeAssistant-EDFEnergy), not a separate supplier API.
 
@@ -25,11 +25,11 @@ Once this repository is public, open HACS, choose Custom repositories from the t
 
 ### Manual installation (recommended single file)
 1. Copy `edf-energy-dashboard-cards.js` to `/config/www/edf/`.
-2. In Settings > Dashboards > Resources (advanced mode may be needed), add `/local/edf/edf-energy-dashboard-cards.js?v=0.3.0` as a JavaScript module.
+2. In Settings > Dashboards > Resources (advanced mode may be needed), add `/local/edf/edf-energy-dashboard-cards.js?v=0.3.2` as a JavaScript module.
 3. Reload the HA page/app and add the cards through the dashboard editor or use the YAML below.
 4. If auto detection finds multiple meters/accounts, select the desired entity in each card's visual editor.
 
-Existing beta users can either replace the four individual JS files in their existing /config/www/edf/ folder and change each existing resource query string to ?v=2, or switch to the single-file bundle above. Remove the old resources before adding the bundle. **Do not load both installation methods.** Existing YAML card types remain unchanged.
+Existing beta users can either replace the four individual JS files in their existing /config/www/edf/ folder and change each existing resource query string to ?v=0.3.2, or switch to the single-file bundle above. Remove the old resources before adding the bundle. **Do not load both installation methods.** Existing YAML card types remain unchanged.
 
 ## Tariff & EV
 ```yaml
@@ -57,7 +57,11 @@ The rates above are **examples only**. Replace them with the alternative tariff 
 
 Alternatively select the integration's tariff comparison cost entity (created via the integration's Tariff Comparison configuration). For beta safety, both cost sensors must have matching complete interval bounds and correspond to the same import meter. If the integration does not expose comparison intervals, use the manual flat-rate mode. Optional month/year savings sensors must be already-calculated GBP amounts for the relevant calendar periods; the card does not compute or store them.
 
+Savings shows an amber warning when the latest consumption date is 3–6 days old and a red warning from 7 days onwards. Both Savings and Rewards fit their content automatically in Sections dashboards.
+
 ## Rewards
+
+The button opens [EDF Flextras](https://www.edfenergy.com/flextras-rewards). Open the EDF app for personal rewards.
 ```yaml
 type: custom:edf-rewards-card
 title: EDF Rewards
