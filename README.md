@@ -4,6 +4,18 @@ Four unofficial, read-only Home Assistant dashboard cards by PeterBuch4: Tariff 
 
 **Beta:** JavaScript syntax and mocked entity tests have passed; live EDF customer accounts have not yet been verified. Please check your figures against EDF and report any mismatches. Not affiliated with EDF, Kraken or the integration developer.
 
+## Screenshots
+
+Example data shown for illustration.
+
+| Tariff & EV | Energy Account |
+| :---: | :---: |
+| ![EDF Tariff and EV](edf-tariff-ev.png) | ![EDF Energy Account](edf-account.png) |
+
+| Energy Savings | Rewards |
+| :---: | :---: |
+| ![EDF Energy Savings](edf-savings.png) | ![EDF Rewards](edf-rewards.png) |
+
 ## Installation
 
 First install and configure the EDF Energy (UK) integration in Home Assistant. These are dashboard cards, not an integration.
